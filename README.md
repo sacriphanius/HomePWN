@@ -1,4 +1,4 @@
-![Supported Python versions](https://img.shields.io/badge/python-3.6+-blue.svg?style=flat-square&logo=python)
+![Supported Python versions](https://img.shields.io/badge/python-3.8+-blue.svg?style=flat-square&logo=python)
 ![License](https://img.shields.io/badge/license-GNU-green.svg?style=flat-square&logo=gnu)
 
 # **HomePwn - Swiss Army Knife for Pentesting of IoT Devices**
@@ -14,114 +14,102 @@
 
        ☠ HomePwn - IoT Pentesting & Ethical Hacking ☠                 
 
-      Created with ♥  by: 'Ideas Locas (CDO Telefonica)'    
+      Created with ♥  by: 'Ideas Locas (CDO Telefonica)'
+                          'Sacriphanius DEV'
 ```
 
-HomePwn is a framework that provides features to audit and pentesting devices that company employees can use in their day-to-day work and inside the same working environment. It is designed to find devices in the home or office, take advantage of certain vulnerabilities to read or send data to those devices. With a strong library of modules you can use this tool to load new features and use them in a vast variety of devices.
+**HomePwn** is a modular IoT security auditing and penetration testing framework designed to discover devices in home, office, and industrial environments, fingerprint them by brand/model, estimate proximity, and assess their security posture across wireless and IP-based protocols.
 
-HomePwn has a modular architecture in which any user can expand the knowledge base about different technologies. Principally it has two different components:
+---
 
-* Discovery modules. These modules provide functionalities related to the discovery stage, regardless of the technology to be used. For example, it can be used to conduct WiFi scans via an adapter in monitor mode, perform discovery of BLE devices, Bluetooth Low-Energy, which other devices are nearby and view their connectivity status, etc. Also, It can be used to discover a home or office IoT services using protocols such as SSDP or Simple Service Discovery Protocol and MDNS or Multicast DNS.
+## Key Features
 
-* Specific modules for the technology to be audited. On the other hand, there are specific modules for audited technology. Today, HomePwn can perform auditing tests on technologies such as WiFi, NFC, or BLE. In other words, there are modules for each of these technologies in which different known vulnerabilities or different techniques are implemented to asses the device's security level implemented and communicated with this kind of technologies.
+### 1. Device Fingerprinting & RSSI Distance Estimation
+* **BLE & Wi-Fi Fingerprinting (`utils/fingerprint.py`, `utildata/signatures.json`):** Identifies devices by Manufacturer Company ID, Service UUID, MAC OUI, and device name/SSID patterns.
+* **Supported Device Categories:**
+  * **Trackers:** Apple AirTag / Find My, Samsung SmartTag, Tile, Google / Chipolo
+  * **Mesh / LoRa:** Meshtastic, MeshCore
+  * **Drones & Action Cameras:** DJI, Parrot, GoPro, Insta360, Dashcams (70mai / VIOFO)
+  * **Smart Glasses & XR:** Meta Ray-Ban, Meta Quest, Snap Spectacles
+  * **Smart Vacuums:** Roborock, Dreame, Xiaomi Mi Robot, iRobot Roomba, Ecovacs, Eufy
+  * **Smart Home & IIoT:** Shelly, Tuya / Espressif, Teltonika, MikroTik
+  * **POS, Medical (IoMT) & Automotive (EV):** Square, PAX/Verifone/Ingenico, Dexcom, FreeStyle Libre, Tesla, BYD, OBD-II
+  * **Pentest Tools:** Flipper Zero, Pwnagotchi, WiFi Pineapple
+* **Proximity Estimation:** Displays estimated distance in meters next to RSSI values in BLE scan tables (e.g., `[-59 dB (~1.0 m)]`).
 
-# Built With
+### 2. Modern IoT Audit Modules
+* `discovery/tls-audit` — Audits TLS/SSL versions, cipher suites, weak protocols, and certificate metadata.
+* `discovery/iot-default-audit` — Probes common Smart Home, IIoT, and EV OCPP ports (`80`, `443`, `1883`, `8883`, `554`, `9000`).
+* `camera/rtsp-probe` — Checks IP cameras for exposed RTSP streams and authentication enforcement.
+* `ble/tracker-audit` — Analyzes repeated BLE tracker sightings for potential unwanted tracking.
+* `ble/meshtastic-audit` — Detects weak default BLE PINs and default/unencrypted channel configurations.
+* `ble/smart-glasses-audit` — Evaluates BLE identifier leakage and unencrypted Wi-Fi transfer AP risks.
+* `ble/ble-pairing-audit` — Audits BLE pairing modes (`just_works`) and unauthenticated writable GATT characteristics.
+* `wifi/drone-audit` — Checks drone/camera Wi-Fi AP encryption and exposed service ports.
 
-* [Python](https://www.python.org/download/releases/3.0/) - Programming language used
-* [Prompt Toolkit](https://python-prompt-toolkit.readthedocs.io/en/stable/) - Python command line
+### 3. Headless CLI, Playbooks & Reporting
+* **Headless Execution:** Run individual modules or automated YAML/JSON playbooks directly from the command line.
+* **SQLite Workspace (`utils/workspace.py`):** Persists discovered devices and audit findings in `utildata/workspace.db`.
+* **Multi-Format Export (`utils/reporter.py`):** Export audit reports to **JSON**, **CSV**, **Markdown**, and **HTML**.
 
-# Documentation
+---
 
-It's possible to read the documentation in our papers:
-* [Spanish Version](https://github.com/ElevenPaths/HomePWN/blob/master/Papers/%5BPAPER%5D%20homepwn_ES_Version%20.pdf)
-* [English Version](https://github.com/ElevenPaths/HomePWN/blob/master/Papers/%5BPAPER%5Dhomepwn_ENG.pdf)
+## Installation
 
-# Getting Started
-
-These instructions will get you a copy of the project up and running on your local machine for development and testing purposes. See deployment for notes on how to deploy the project on a live system.
-
-## Prerequisites:
-
-You need to have Linux and python 3.6+ running in your computer, please install them in the download page.
-
-* [Ubuntu](https://ubuntu.com/), [Debian](https://www.debian.org/) or similar.
-* [Python 3.6+](https://www.python.org/downloads/).
-
-## Installing all requisites:
-
-To install all dependencies in Ubuntu 18.04 or derivatives use the file install.sh
-
-```
-> sudo apt-get update
-> cd [path to the HomePWN project]
-> sudo ./install.sh
-```
-The script ask you if you want to create a virtualenv, if your answer is 'y' then it installs python libraries within the virtual environment, if not in the system itself
-
-# Usage
-
-To run the script, if you chose a virtual environment in the installation follow execute the next command to activate the virtual environment:
-
-```
-> source homePwn/bin/activate
+### Local Setup (Linux / Python 3.8+)
+```bash
+sudo apt-get update
+sudo apt-get install -y libglib2.0-dev nmap arp-scan tcpdump
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
 ```
 
-Launch the application:
-
+### Docker Setup
+```bash
+docker compose up --build
 ```
-> sudo python3 homePwn.py
+
+---
+
+## Usage
+
+### Interactive Shell
+```bash
+sudo .venv/bin/python3 homePwn.py
+```
+Inside the console:
+```text
+homePwn >> load discovery/ble
+homePwn >> show
+homePwn >> set interface hci0
+homePwn >> run
 ```
 
-### Configure Alpha Card
+### Headless CLI
+```bash
+# List all available modules
+python3 homePwn.py --list-modules
 
-https://askubuntu.com/questions/1122095/install-alfa-awus036nha-driver-on-ubuntu-18-04-lts
+# Run a module directly
+python3 homePwn.py --module discovery/tls-audit --set host=192.168.1.1 --set port=443
 
+# Run an automated playbook and export an HTML report
+python3 homePwn.py --playbook audit.json --export html:reports/audit.html
+```
 
-# Examples
+---
 
-Here are some videos to see how the tool works.
+## Running Tests
+```bash
+python3 -m unittest discover -s tests -v
+```
 
-### **HomePwn. Bluetooth Low-Energy PoC & Hacking**
-[![HomePwn. Bluetooth Low-Energy PoC & Hacking](https://img.youtube.com/vi/JgbIsP7IGxo/0.jpg)](https://www.youtube.com/watch?v=JgbIsP7IGxo)
+---
 
-### **HomePwn. Bluetooth Spoofing**
-[![HomePwn. Bluetooth Spoofing](https://img.youtube.com/vi/o9P1BwlHelM/0.jpg)](https://www.youtube.com/watch?v=o9P1BwlHelM)
+## Authors & Contributors
+* **Ideas Locas (CDO - Telefónica)** — Original creators (`ideaslocas@telefonica.com`)
+* **Sacriphanius DEV** — Fingerprinting engine, modern IoT audit modules, headless CLI, workspace/reporting, and Docker support
 
-### **HomePwn. NFC Clone**
-[![HomePwn. NFC Clone](https://img.youtube.com/vi/ZLas04ZCTLU/0.jpg)](https://www.youtube.com/watch?v=ZLas04ZCTLU)
-
-### **HomePwn. BLE capture on PCAP file (sniffing)**
-[![HomePwn. BLE capture on PCAP file (sniffing)](https://img.youtube.com/vi/vw9nr584PJQ/0.jpg)](https://www.youtube.com/watch?v=vw9nr584PJQ)
-
-### **HomePwn. QR Options hack**
-[![HomePwn. QR Options hack](https://img.youtube.com/vi/ta1DbnWOF8M/0.jpg)](https://www.youtube.com/watch?v=ta1DbnWOF8M)
-
-### **HomePwn. Apple BLE Discovery**
-[![HomePwn. Apple BLE Discovery](https://img.youtube.com/vi/xOU34op7Gls/0.jpg)](https://www.youtube.com/watch?v=xOU34op7Gls)
-
-### **HomePwn. Xiaomi IoT Advertisement**
-[![HomePwn. Xiaomi IoT Advertisement](https://img.youtube.com/vi/Xi7KZibJsfE/0.jpg)](https://www.youtube.com/watch?v=Xi7KZibJsfE)
-
-# Authors
-
-This project has been developed by the team of 'Ideas Locas' (CDO - Telefónica). To contact the authors:
-
-ideaslocas@telefonica.com
-
-See also the list of [CONTRIBUTORS.md](CONTRIBUTORS.md) who participated in this project.
-
-
-# Contributing
-
-Please read [CONTRIBUTING.md](CONTRIBUTING.md) for details on our code of conduct, and the process for submitting pull requests to us.
-
-
-# License
-
-This project is licensed under the GNU General Public License - see the [LICENSE.md](LICENSE.md) file for details.
-
-# Disclaimer!
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE. WHENEVER YOU MAKE A CONTRIBUTION TO A REPOSITORY CONTAINING NOTICE OF A LICENSE, YOU LICENSE YOUR CONTRIBUTION UNDER THE SAME TERMS, AND YOU AGREE THAT YOU HAVE THE RIGHT TO LICENSE YOUR CONTRIBUTION UNDER THOSE TERMS. IF YOU HAVE A SEPARATE AGREEMENT TO LICENSE YOUR CONTRIBUTIONS UNDER DIFFERENT TERMS, SUCH AS A CONTRIBUTOR LICENSE AGREEMENT, THAT AGREEMENT WILL SUPERSEDE.
-
-This software doesn't have a QA Process.
+## License
+This project is licensed under the GNU General Public License — see [LICENSE.md](LICENSE.md) for details.
