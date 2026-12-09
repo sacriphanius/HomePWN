@@ -1,0 +1,243 @@
+{
+  "ble_signatures": [
+    {
+      "category": "Tracker",
+      "brand": "Apple",
+      "model": "AirTag / Find My Accessory",
+      "company_ids": ["0x004C"],
+      "service_uuids": ["0xFD44"],
+      "name_patterns": ["^AirTag"]
+    },
+    {
+      "category": "Tracker",
+      "brand": "Samsung",
+      "model": "Galaxy SmartTag / SmartTag2",
+      "company_ids": ["0x0075"],
+      "service_uuids": ["0xFD5A"],
+      "name_patterns": ["SmartTag"]
+    },
+    {
+      "category": "Tracker",
+      "brand": "Tile",
+      "model": "Tile Tracker (Mate/Pro/Slim)",
+      "company_ids": ["0x00C7"],
+      "service_uuids": ["0xFEED", "0xFEEC"],
+      "name_patterns": ["^Tile"]
+    },
+    {
+      "category": "Tracker",
+      "brand": "Google / Chipolo",
+      "model": "Find My Device Tracker",
+      "service_uuids": ["0xFE65"],
+      "name_patterns": ["Chipolo", "Pebblebee"]
+    },
+    {
+      "category": "Mesh / LoRa",
+      "brand": "Meshtastic",
+      "model": "Meshtastic LoRa Node",
+      "service_uuids": ["6ba1b218-15a8-461f-9fa8-5dcae273eafd"],
+      "name_patterns": ["^Meshtastic"]
+    },
+    {
+      "category": "Mesh / LoRa",
+      "brand": "MeshCore",
+      "model": "MeshCore LoRa Node",
+      "service_uuids": ["6e400001-b5a3-f393-e0a9-e50e24dcca9e"],
+      "name_patterns": ["^MeshCore"]
+    },
+    {
+      "category": "Smart Glasses & XR",
+      "brand": "Meta",
+      "model": "Ray-Ban Meta / Oakley Meta",
+      "company_ids": ["0x01AB"],
+      "name_patterns": ["Ray-Ban Meta", "RB Meta", "Meta Glasses"]
+    },
+    {
+      "category": "Smart Glasses & XR",
+      "brand": "Meta",
+      "model": "Meta Quest Headset",
+      "company_ids": ["0x01AB"],
+      "name_patterns": ["Quest [23]", "Oculus"]
+    },
+    {
+      "category": "Smart Glasses & XR",
+      "brand": "Snap",
+      "model": "Spectacles",
+      "company_ids": ["0x03C2"],
+      "name_patterns": ["Spectacles"]
+    },
+    {
+      "category": "Drone",
+      "brand": "DJI",
+      "model": "DJI Drone / Controller",
+      "company_ids": ["0x08AA"],
+      "name_patterns": ["^DJI[-_ ]", "Mavic", "Mini [234]", "Avata"]
+    },
+    {
+      "category": "Camera",
+      "brand": "GoPro",
+      "model": "GoPro Action Camera",
+      "service_uuids": ["0xFEA6"],
+      "name_patterns": ["^GoPro "]
+    },
+    {
+      "category": "Camera",
+      "brand": "Insta360",
+      "model": "Insta360 Camera",
+      "name_patterns": ["^Insta360", "^ONE X", "^X[34] "]
+    },
+    {
+      "category": "Pentest Tool",
+      "brand": "Flipper Devices",
+      "model": "Flipper Zero",
+      "ouis": ["80:E1:26"],
+      "name_patterns": ["^Flipper "]
+    },
+    {
+      "category": "POS / Payment",
+      "brand": "Square",
+      "model": "Square Reader",
+      "name_patterns": ["^Square Reader"]
+    },
+    {
+      "category": "POS / Payment",
+      "brand": "PAX / Verifone / Ingenico",
+      "model": "BLE Payment Terminal",
+      "name_patterns": ["^PAX[-_]", "^Verifone", "^Ingenico", "^iSMP"]
+    },
+    {
+      "category": "Medical / IoMT",
+      "brand": "Dexcom",
+      "model": "Dexcom CGM",
+      "name_patterns": ["^Dexcom"]
+    },
+    {
+      "category": "Medical / IoMT",
+      "brand": "Abbott",
+      "model": "FreeStyle Libre",
+      "name_patterns": ["^ABBOTT", "FreeStyle"]
+    },
+    {
+      "category": "Automotive / EV",
+      "brand": "Tesla",
+      "model": "Tesla Vehicle (BLE Key)",
+      "name_patterns": ["^S[0-9a-fA-F]{16}C$"]
+    },
+    {
+      "category": "Automotive / EV",
+      "brand": "Generic",
+      "model": "OBD-II BLE Adapter",
+      "name_patterns": ["^OBDII", "^ELM327", "^Vgate"]
+    },
+    {
+      "category": "Automotive / EV",
+      "brand": "BYD",
+      "model": "BYD Electric Vehicle",
+      "name_patterns": ["^BYD "]
+    },
+    {
+      "category": "Computer",
+      "brand": "Microsoft Windows",
+      "model": "Windows PC / Laptop",
+      "name_patterns": ["^LAPTOP-", "^DESKTOP-"]
+    },
+    {
+      "category": "Smart Vacuum",
+      "brand": "Roborock / Dreame / Xiaomi",
+      "model": "Robot Vacuum (BLE)",
+      "name_patterns": ["^roborock", "^dreame", "^Mi Robot", "^rockrobo"]
+    },
+    {
+      "category": "Smart Vacuum",
+      "brand": "iRobot / Ecovacs / Eufy",
+      "model": "Robot Vacuum (BLE)",
+      "name_patterns": ["^Roomba", "^iRobot", "^ECOVACS", "^DEEBOT", "^RoboVac"]
+    }
+  ],
+  "wifi_signatures": [
+    {
+      "category": "Drone",
+      "brand": "DJI",
+      "model": "DJI Drone (Mavic / Mini / Air / Tello)",
+      "ouis": ["60:60:1F", "34:D2:62", "48:1C:B9"],
+      "ssid_patterns": ["^DJI[-_]", "^TELLO[-_]", "^Mavic[-_]", "^PHANTOM"]
+    },
+    {
+      "category": "Drone",
+      "brand": "Parrot",
+      "model": "Parrot Anafi / Bebop",
+      "ouis": ["90:03:B7", "A0:14:3D"],
+      "ssid_patterns": ["^ANAFI[-_]", "^Bebop", "^Parrot_"]
+    },
+    {
+      "category": "Smart Glasses & XR",
+      "brand": "Meta",
+      "model": "Ray-Ban Meta / Quest",
+      "ssid_patterns": ["^Meta[-_ ]?Glasses", "^Ray-Ban", "^Oculus"]
+    },
+    {
+      "category": "Camera",
+      "brand": "GoPro",
+      "model": "GoPro Action Camera",
+      "ouis": ["D4:D9:19", "F4:DD:9E"],
+      "ssid_patterns": ["^GP[0-9]{8}", "^GoPro"]
+    },
+    {
+      "category": "Camera",
+      "brand": "70mai / VIOFO",
+      "model": "Dashcam",
+      "ssid_patterns": ["^70mai_", "^VIOFO_", "^BlackVue"]
+    },
+    {
+      "category": "Smart Home",
+      "brand": "Shelly",
+      "model": "Shelly IoT Relay / Sensor",
+      "ssid_patterns": ["^shelly", "^Shelly"]
+    },
+    {
+      "category": "Smart Home",
+      "brand": "Tuya / Espressif",
+      "model": "Tuya / ESP IoT Device",
+      "ouis": ["24:0A:C4", "30:AE:A4", "A4:CF:12"],
+      "ssid_patterns": ["^Tuya[-_]", "^ESP_", "^tasmota-"]
+    },
+    {
+      "category": "Pentest Tool",
+      "brand": "Pwnagotchi / Hak5",
+      "model": "Pwnagotchi / WiFi Pineapple",
+      "ssid_patterns": ["^pwnagotchi", "^Pineapple_"]
+    },
+    {
+      "category": "Industrial / IIoT",
+      "brand": "Teltonika",
+      "model": "Teltonika Industrial Router",
+      "ouis": ["00:1E:42"],
+      "ssid_patterns": ["^RUT[0-9]{3}_"]
+    },
+    {
+      "category": "Industrial / IIoT",
+      "brand": "MikroTik",
+      "model": "MikroTik RouterOS",
+      "ouis": ["4C:5E:0C", "64:D1:54", "CC:2D:E0"],
+      "ssid_patterns": ["^MikroTik-"]
+    },
+    {
+      "category": "Automotive / EV",
+      "brand": "Tesla",
+      "model": "Tesla Wall Connector / Vehicle",
+      "ssid_patterns": ["^TeslaWallConnector_", "^Tesla_"]
+    },
+    {
+      "category": "Smart Vacuum",
+      "brand": "Roborock / Dreame / Xiaomi",
+      "model": "Robot Vacuum (Wi-Fi)",
+      "ssid_patterns": ["^roborock-vacuum", "^dreame-vacuum", "^rockrobo-vacuum", "^xiaomi-vacuum"]
+    },
+    {
+      "category": "Smart Vacuum",
+      "brand": "iRobot / Ecovacs / Eufy",
+      "model": "Robot Vacuum (Wi-Fi)",
+      "ssid_patterns": ["^Roomba-", "^iRobot-", "^ECOVACS-", "^DEEBOT-", "^RoboVac-"]
+    }
+  ]
+}

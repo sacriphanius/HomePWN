@@ -10,6 +10,7 @@ info = '''
        ☠ HomePwn - IoT Pentesting & Ethical Hacking ☠                 
 
       Created with ♥  by: 'Ideas Locas (CDO Telefonica)'        
+                          'Sacriphanius DEV'                    
                                                           
                       Version: '0.0.1b'                         
                                                           

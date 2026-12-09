@@ -1,0 +1,12 @@
+services:
+  homepwn:
+    build: .
+    container_name: homepwn
+    network_mode: host
+    privileged: true
+    stdin_open: true
+    tty: true
+    volumes:
+      - ./logs:/app/logs
+      - ./reports:/app/reports
+      - /var/run/dbus:/var/run/dbus

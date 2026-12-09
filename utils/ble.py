@@ -214,10 +214,13 @@ class Scan:
             rssi = None
         if not devices:
             print_info("Not devices found")
-        header = "  RSSI          Addr               Manufacter            Name         Connectable     AddrType  "
+        header = (
+            f"{'RSSI / Dist':<24}  {'Addr':<17}  {'Manufacturer':<24}  "
+            f"{'Name':<16}  {'Connectable':<11}  {'AddrType':<8}"
+        )
         print("")
         print(header)
-        print("-"*len(header))
+        print("-" * len(header))
         for db in sorted(devices.keys(), reverse=True):
             db = int(db)
             try:
@@ -230,6 +233,8 @@ class Scan:
                 pass
 
     def _print_device(self, dev, db):
+        from utils.fingerprint import DeviceFingerprinter, estimate_distance
+
         color = "brightgreen"
         if db < -72:
             color = "brightred"
@@ -237,14 +242,31 @@ class Scan:
             color = "brightyellow"
 
         if str(dev['connectable']) == "True":
-            conn = "      <ansigreen>✔</ansigreen>        " 
+            conn = "     <ansigreen>✔</ansigreen>     "
         else:
-            conn = "      <ansired>X</ansired>        "
+            conn = "     <ansired>X</ansired>     "
 
-        manufacturer =  self._fill_spaces(dev["manufacturer"], 20)
-        name = self._fill_spaces(dev["name"], 14)
-        
-        print_info(f"[<ansi{color}>{db} dB</ansi{color}>]  {dev['mac']}   {manufacturer}   {name}  {conn}   {dev['addrType']}")
+        fp = DeviceFingerprinter()
+        match = fp.match_ble(name=dev.get("name"), mac=dev.get("mac"))
+        raw_mfg = dev["manufacturer"]
+        if match and raw_mfg in ("unknown", "", None):
+            raw_mfg = match.model
+        elif raw_mfg in ("unknown", "", None):
+            oui_vendor = fp.lookup_oui(dev.get("mac"))
+            if oui_vendor:
+                raw_mfg = oui_vendor
+
+        manufacturer = self._fill_spaces(raw_mfg, 24)
+        name = self._fill_spaces(dev["name"], 16)
+        dist = estimate_distance(db)
+        dist_str = f" (~{dist:.1f} m)" if dist >= 0 else ""
+        plain_rssi = f"[{db} dB{dist_str}]"
+        pad = " " * max(0, 24 - len(plain_rssi))
+
+        print_info(
+            f"[<ansi{color}>{db} dB{dist_str}</ansi{color}>]{pad}  "
+            f"{dev['mac']:<17}  {manufacturer}  {name}  {conn}  {dev['addrType']}"
+        )
         print("")
    
     # To keep the format (Fill with white spaces)
