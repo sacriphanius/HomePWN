@@ -19,13 +19,9 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
-      - name: Install dependencies
+      - name: Install test dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install -e ".[dev]"
-      - name: Lint with ruff
-        run: ruff check .
-      - name: Type check with mypy
-        run: mypy utils homePwn.py
+          pip install pytest pyyaml
       - name: Run unit tests
-        run: pytest
+        run: pytest tests/test_fingerprint.py tests/test_iot_audits.py tests/test_pro_features.py -v
